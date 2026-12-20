@@ -62,9 +62,9 @@ Sessions stay on your device, no cloud
 
 ## 📸 Screenshots
 
-| Desktop | Add account | Android chat |
+| Desktop | Add account | Support |
 | :---: | :---: | :---: |
-| ![Desktop](docs/screenshots/museprime-main.png) | ![Android accounts](docs/screenshots/museprime-add-account.png) | ![Android chat](docs/screenshots/android-muse-chat.png) |
+| ![Desktop](docs/screenshots/museprime-main.png) | ![Android accounts](docs/screenshots/museprime-add-account.png) | ![Android chat](docs/screenshots/museprime-support.png) |
 
 ## ⬇️ Download
 
