@@ -783,7 +783,7 @@ async fn install_macos_update(
 
   let app_parent = current_app
     .parent()
-    .ok_or_else(|| "无法定位当前应用所在目录".to_string())?;
+    .ok_or_else(|| "无法定当前应用所在目录".to_string())?;
   if !has_write_permission(app_parent) {
     open::that_detached(&extract_dir).map_err(|e| format!("打开新版本目录失败: {e}"))?;
     let msg = "当前应用目录无写入权限，已打开新版本所在目录，请手动拖入替换";
@@ -1387,14 +1387,14 @@ fn build_thanks_base(cfg: &RemoteThanksConfig, source: &str) -> SpecialThanksInf
       .as_deref()
       .map(str::trim)
       .filter(|s| !s.is_empty())
-      .unwrap_or("特别感谢")
+      .unwrap_or("Special Thanks")
       .to_string(),
     subtitle: cfg
       .subtitle
       .as_deref()
       .map(str::trim)
       .filter(|s| !s.is_empty())
-      .unwrap_or("感谢每一位赞赏与支持「叠号」的朋友")
+      .unwrap_or("感谢每一赞赏与支持「叠号」的朋友")
       .to_string(),
     footer_tip: cfg
       .footer_tip
@@ -1449,7 +1449,7 @@ fn parse_remote_thanks_config(val: serde_json::Value) -> Result<RemoteThanksConf
     _ => val,
   };
   serde_json::from_value::<RemoteThanksConfig>(inner)
-    .map_err(|e| format!("解析特别感谢名单失败: {e}"))
+    .map_err(|e| format!("解析Special Thanks名单失败: {e}"))
 }
 
 async fn load_remote_special_thanks() -> Result<SpecialThanksInfo, String> {
@@ -1473,10 +1473,10 @@ async fn load_remote_special_thanks() -> Result<SpecialThanksInfo, String> {
     6,
   )?;
 
-  let mut last_err = "未能获取特别感谢名单".to_string();
+  let mut last_err = "未能获取Special Thanks名单".to_string();
   for (config_url, source_tag) in candidates {
     let Ok(parsed) = Url::parse(&config_url) else {
-      last_err = "无效的特别感谢配置地址".to_string();
+      last_err = "无效的Special Thanks配置地址".to_string();
       continue;
     };
     if parsed.scheme() != "https" && !is_allowed_http_loopback(&parsed) {
@@ -1487,18 +1487,18 @@ async fn load_remote_special_thanks() -> Result<SpecialThanksInfo, String> {
     let resp = match client.get(parsed).send().await {
       Ok(r) => r,
       Err(e) => {
-        last_err = format!("拉取特别感谢名单失败: {e}");
+        last_err = format!("拉取Special Thanks名单失败: {e}");
         continue;
       }
     };
     if !resp.status().is_success() {
-      last_err = format!("拉取特别感谢名单返回 {}", resp.status());
+      last_err = format!("拉取Special Thanks名单返回 {}", resp.status());
       continue;
     }
     let val = match resp.json::<serde_json::Value>().await {
       Ok(v) => v,
       Err(e) => {
-        last_err = format!("解析特别感谢名单失败: {e}");
+        last_err = format!("解析Special Thanks名单失败: {e}");
         continue;
       }
     };
@@ -1568,7 +1568,7 @@ mod tests {
   #[test]
   fn parse_special_thanks_and_qq_avatar_fallback() {
     let raw = r#"{
-      "title": "特别感谢",
+      "title": "Special Thanks",
       "qq": [{ "name": "QQ赞赏者B", "qq": "12345678" }],
       "wechat": [{ "name": "微信赞赏者A", "avatarUrl": "https://example.com/a.png", "note": "加油" }],
       "alipay": [{ "name": "支付宝赞赏者D", "avatarUrl": "https://example.com/d.png" }],
@@ -1593,14 +1593,14 @@ mod tests {
     assert_eq!(resolve_thanks_avatar_url(&cfg.binance[0], false), None);
 
     let fb = fallback_special_thanks();
-    assert_eq!(fb.title, "特别感谢");
+    assert_eq!(fb.title, "Special Thanks");
     assert_eq!(fb.source, "fallback");
 
     let wrapped = serde_json::json!({
       "ok": true,
       "version": 2,
       "thanks": {
-        "title": "特别感谢",
+        "title": "Special Thanks",
         "qq": [{ "name": "QQ朋友", "qq": "10001" }],
         "wechat": [],
         "alipay": [{ "name": "支付宝朋友", "avatarUrl": "data:image/png;base64,AAA" }],
