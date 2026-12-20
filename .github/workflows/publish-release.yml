@@ -19,7 +19,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 50585218600 --repo "$GITHUB_REPOSITORY" --name museprime-windows-x64-nsis --dir dist
+          gh run download 50602962018 --repo "$GITHUB_REPOSITORY" --name museprime-windows-x64-nsis --dir dist
           ls -la dist
       - name: Upload to v0.9.5 release
         env:
