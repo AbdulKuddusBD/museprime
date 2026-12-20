@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run tauri -- android init --ci --skip-targets-install
       - name: Build debug APK
-        run: npm run tauri -- android build --debug --apk --target aarch64 --ci
+        run: npm run tauri -- android build --apk --target aarch64 --ci
       - name: Collect APK
         run: |
           mkdir -p out
