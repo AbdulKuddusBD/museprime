@@ -125,7 +125,7 @@ and the updater endpoints blanked until MusePrime has its own releases.
 
 <div align="center">
 
-Made with ❤️ for the Muse community
+Made with ❤️ by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩 for the Muse community
 
 [⬇️ Download](https://github.com/shihabx01/museprime/releases) · [📸 Screenshots](#-screenshots) · [🛠️ Building](#️-building) · [💛 Support](#-support--sponsor)
 
