@@ -1,0 +1,27 @@
+name: Publish release asset
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-release.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows installer artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50585218600 --repo "$GITHUB_REPOSITORY" --name museprime-windows-x64-nsis --dir dist
+          ls -la dist
+      - name: Upload to v0.9.5 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.9.5 dist/MusePrime_0.9.5_x64-setup.exe --repo "$GITHUB_REPOSITORY" --clobber
