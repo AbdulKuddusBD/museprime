@@ -1,0 +1,42 @@
+name: Android build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/android-build.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Android SDK/NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> $GITHUB_ENV
+      - uses: dtolnay/rust-toolchain@stable
+        with: {targets: aarch64-linux-android}
+      - uses: Swatinem/rust-cache@v2
+        with: {workspaces: src-tauri}
+      - run: npm ci
+      - run: npm run tauri -- android init --ci --skip-targets-install
+      - name: Build debug APK
+        run: npm run tauri -- android build --debug --apk --target aarch64 --ci
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          cp "$apk" out/MusePrime_0.9.5_android.apk
+          ls -lh out
+      - uses: actions/upload-artifact@v4
+        with: {name: museprime-android-apk, path: out/MusePrime_0.9.5_android.apk}
+      - name: Upload to release
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload v0.9.5 out/MusePrime_0.9.5_android.apk --clobber
