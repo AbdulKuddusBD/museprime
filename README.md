@@ -17,7 +17,7 @@
 
 ⭐ Like it? Give it a star — stars are how people find it.
 
-<img src="docs/screenshots/windows-muse.png" alt="MusePrime on Windows" width="820" />
+<img src="docs/screenshots/museprime-main.png" alt="MusePrime on Windows" width="820" />
 
 **Windows 10 & 11 (x64)** · Android build from source · Built with Tauri 2 + Rust
 
@@ -64,7 +64,7 @@ Sessions stay on your device, no cloud
 
 | Desktop | Android accounts | Android chat |
 | :---: | :---: | :---: |
-| ![Desktop](docs/screenshots/windows-muse.png) | ![Android accounts](docs/screenshots/android-muse-accounts.png) | ![Android chat](docs/screenshots/android-muse-chat.png) |
+| ![Desktop](docs/screenshots/museprime-main.png) | ![Android accounts](docs/screenshots/android-muse-accounts.png) | ![Android chat](docs/screenshots/android-muse-chat.png) |
 
 ## ⬇️ Download
 
