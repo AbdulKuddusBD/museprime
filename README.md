@@ -77,6 +77,13 @@ If MusePrime is useful to you, you can support its development via
 <img src="public/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" width="260" />
 </div>
 
+
+## 👥 Contributors
+
+| Maintainer | AI Co-author |
+| :---: | :---: |
+| [![shihabx01](https://github.com/shihabx01.png?size=80)](https://github.com/shihabx01)<br>**[Shihab Mahmud](https://github.com/shihabx01)** | ✨<br>**Muse Spark**<br><sub>by Meta</sub> |
+
 ## 🙏 Credit & License
 
 MusePrime is a Muse-only fork of
