@@ -1,44 +1,50 @@
-# MusePrime
+<div align="center">
 
-**MusePrime** is an unofficial, Muse-only fork of
-[ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager)
-(「叠号」), used under the Apache License 2.0. All original copyright and
-license notices are retained — see [LICENSE](LICENSE). Credit for the
-original application goes to its author, ldjx7.
+# ✨ MusePrime
 
-MusePrime is **not affiliated with or endorsed by Meta**. It is an
-unofficial client: signing in with a Muse account is at your own risk and
-may violate the service's terms.
+**One app. Every Muse account. Zero tab chaos.**
 
-## What changed in this fork
+[![Windows build](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Tauri](https://img.shields.io/badge/Built_with-Tauri_2-24C8DB.svg)](https://tauri.app)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-lightgrey.svg)](#-download)
 
-- Rebranded to **MusePrime** (`com.museprime.app`).
-- Only the **Muse** provider is registered. Hark, Cue/Manus, Xiaodou,
-  ChatGPT Dot, Gemini, Instinct and Grok were removed from the provider
-  registry (`src-tauri/src/providers.rs`); their upstream protocol modules
-  remain in-tree but are unreachable through the registry.
-- Upstream sponsor/community QR codes and group links were removed, the
-  in-app updater's upstream endpoints were blanked (disabled until
-  MusePrime has its own releases), and the sync-server Docker workflow
-  was disabled (`.github/workflows/sync-server-docker.yml.disabled`) so
-  nothing publishes under the original author's name.
+MusePrime is a sleek, Muse-only multi-account manager.
+Sign in with multiple Muse accounts, switch between them in one click,
+and keep every conversation in its own clean workspace.
 
-## Screenshots
+</div>
 
-Interface preview (Muse account screens):
+> [!WARNING]
+> MusePrime is an **unofficial** client and is **not affiliated with or endorsed by Meta**.
+> Signing in with a Muse account is at your own risk and may violate the service's terms.
+> Never test it with an account you cannot afford to lose.
+
+---
+
+## 🚀 Features
+
+- 👥 **Multi-account** — add several Muse accounts, switch instantly
+- 🗂️ **Isolated sessions** — every account keeps its own login and data
+- 💬 **Native chat experience** — the real Muse interface, no browser tabs
+- 🖥️ **Desktop + mobile** — Windows installer and Android build from one codebase
+- 🎨 **Clean, premium UI** — dark, minimal, fast (Tauri 2 + Rust)
+- 🔒 **Local-first** — your sessions stay on your device
+
+## 📸 Screenshots
 
 | Desktop | Android accounts | Android chat |
-| --- | --- | --- |
+| :---: | :---: | :---: |
 | ![Desktop](docs/screenshots/windows-muse.png) | ![Android accounts](docs/screenshots/android-muse-accounts.png) | ![Android chat](docs/screenshots/android-muse-chat.png) |
 
-## Support / Sponsor
+## ⬇️ Download
 
-If MusePrime is useful to you, you can support its development via
-Binance Pay — scan the QR code below with the Binance app. Thank you!
+- **Windows** — grab the NSIS installer from the latest
+  [Windows build](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml)
+  run (Artifacts section), or from Releases once published.
+- **Android** — build from source (below) until the first signed release.
 
-<img src="public/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" width="260" />
-
-## Building
+## 🛠️ Building
 
 Frontend (any OS with Node.js):
 
@@ -47,15 +53,14 @@ npm install
 npm run build
 ```
 
-Windows desktop app (on a Windows PC with Rust + MSVC Build Tools +
-WebView2):
+Windows desktop app (Windows PC with Rust + MSVC Build Tools + WebView2):
 
 ```bash
 npm install
 npm run tauri build
 ```
 
-Android app (with Android Studio, SDK + NDK installed):
+Android app (Android Studio, SDK + NDK installed):
 
 ```bash
 npm install
@@ -63,16 +68,28 @@ npm run tauri android init   # first time only
 npm run tauri android build
 ```
 
-Alternatively, build the Windows installer with GitHub Actions: run the
-**Windows build** workflow (`.github/workflows/windows-build.yml`) from
-the repository's Actions tab; the NSIS installer is uploaded as a build
-artifact.
+## 💛 Support / Sponsor
 
----
-## Credit & License
+If MusePrime is useful to you, you can support its development via
+**Binance Pay** — scan the QR code below with the Binance app. Thank you!
 
-MusePrime is a fork of
+<div align="center">
+<img src="public/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" width="260" />
+</div>
+
+## 🙏 Credit & License
+
+MusePrime is a Muse-only fork of
 [ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager)
-by ldjx7, used under the Apache License 2.0. See [LICENSE](LICENSE) for
-the full license text. This fork is unofficial and not affiliated with
-Meta or the original author.
+by **ldjx7**, used under the **Apache License 2.0** — all original copyright
+and license notices are retained. See [LICENSE](LICENSE) for the full text.
+
+Fork changes: rebranded to MusePrime (`com.museprime.app`), only the Muse
+provider is registered, upstream sponsor/community links removed, and the
+updater endpoints blanked until MusePrime has its own releases.
+
+<div align="center">
+
+Made with ❤️ for the Muse community
+
+</div>
