@@ -23,6 +23,14 @@ may violate the service's terms.
   was disabled (`.github/workflows/sync-server-docker.yml.disabled`) so
   nothing publishes under the original author's name.
 
+## Screenshots
+
+Interface preview (Muse account screens):
+
+| Desktop | Android accounts | Android chat |
+| --- | --- | --- |
+| ![Desktop](docs/screenshots/windows-muse.png) | ![Android accounts](docs/screenshots/android-muse-accounts.png) | ![Android chat](docs/screenshots/android-muse-chat.png) |
+
 ## Support / Sponsor
 
 If MusePrime is useful to you, you can support its development via
