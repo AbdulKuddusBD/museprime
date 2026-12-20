@@ -4260,8 +4260,8 @@ async function openSpecialThanksModal(force = false): Promise<void> {
         kind: "thanks",
         loading: false,
         data: {
-          title: "特别感谢",
-          subtitle: "感谢每一位赞赏与支持「叠号」的朋友",
+          title: "Special Thanks",
+          subtitle: "感谢每一赞赏与支持「叠号」的朋友",
           footerTip: "排名不分先后，名单持续更新中；头像与昵称从远端配置实时同步。",
           updatedAt: null,
           qq: [],
@@ -4656,7 +4656,7 @@ function renderDesktopTopCapsuleBar(state: ManagerSnapshot): string {
           <button class="lg-topbar-chip ${desktopTab === "pools" ? "active" : ""}" data-desktop-tab="pools" type="button">${tHtml("代理池")}</button>
           <button class="lg-topbar-chip ${desktopTab === "notes" ? "active" : ""}" data-desktop-tab="notes" type="button">${tHtml("笔记本")}</button>
           ${extTabsHtml}
-          <button id="topbar-thanks-btn" class="lg-topbar-chip thanks-chip ${modal.kind === "thanks" ? "active" : ""}" title="${tHtml("特别感谢 · 赞赏支持名单")}" type="button">♥ ${tHtml("特别感谢")}</button>
+          <button id="topbar-thanks-btn" class="lg-topbar-chip thanks-chip ${modal.kind === "thanks" ? "active" : ""}" title="${tHtml("Special Thanks · 赞赏支持名单")}" type="button">♥ ${tHtml("Special Thanks")}</button>
           ${splitModeControlHtml}
         </div>
         ${remoteCount > 0 ? `<span class="wx-stage-route-pill">💻 ${remoteCount}</span>` : ""}
@@ -4896,7 +4896,7 @@ function renderDesktopChatsTab(state: ManagerSnapshot, query: string): string {
         ? `${lastMsg.senderName || (lastMsg.role === "user" ? t("我") : "AI")}: ${lastMsg.content.trim()}`
         : lastMsg.media && lastMsg.media.length > 0
           ? t("{0}: [附件 {1}]", lastMsg.senderName || "AI", lastMsg.media.length)
-          : t("{0} 位成员协同", g.members.length)
+          : t("{0} 成员协同", g.members.length)
       : t("{0} 个 AI 成员 · 点击进入协同", g.members.length);
     const active = viewMode === "groups" && state.activeGroupId === g.id;
     const needsAuth = groupHasNeedsAuth(g);
@@ -8106,7 +8106,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     ) => {
       const gridHtml =
         items.length === 0
-          ? `<div class="thanks-empty">${tHtml("虚位以待，欢迎支持加入名单")}</div>`
+          ? `<div class="thanks-empty">${tHtml("No supporters yet — be the first!")}</div>`
           : `
             <div class="thanks-avatar-grid">
               ${items
@@ -8133,36 +8133,36 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
         <div class="thanks-section">
           <div class="thanks-section-head">
             <span class="thanks-cat-badge ${badgeCls}">${escapeHtml(title)}</span>
-            <span class="thanks-cat-count">${tHtml("{0} 位", items.length)}</span>
+            <span class="thanks-cat-count">${tHtml("{0} ", items.length)}</span>
           </div>
           ${gridHtml}
         </div>
       `;
     };
     const bodyHtml = modal.loading
-      ? `<div class="community-qr-placeholder"><div class="community-spinner"></div><span>${tHtml("正在拉取特别感谢名单…")}</span></div>`
+      ? `<div class="community-qr-placeholder"><div class="community-spinner"></div><span>${tHtml("正在拉取Special Thanks名单…")}</span></div>`
       : modal.error
         ? `<div id="modal-error-box" class="update-error-box" role="alert">${escapeHtml(tBackend(modal.error))}</div>`
         : `
           <div class="thanks-sections-wrap">
             ${renderThanksSection(t("QQ 用户"), "qq", info?.qq ?? [])}
-            ${renderThanksSection(t("微信用户"), "wechat", info?.wechat ?? [])}
-            ${renderThanksSection(t("支付宝用户"), "alipay", info?.alipay ?? [])}
-            ${renderThanksSection(t("币安用户"), "binance", info?.binance ?? [])}
+            ${renderThanksSection(t("WeChat supporters"), "wechat", info?.wechat ?? [])}
+            ${renderThanksSection(t("Alipay supporters"), "alipay", info?.alipay ?? [])}
+            ${renderThanksSection(t("Binance supporters"), "binance", info?.binance ?? [])}
           </div>
         `;
     return `
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card thanks-modal-card">
-          <div class="modal-title">♥ ${escapeHtml(t(info?.title || "特别感谢"))}</div>
-          <div class="modal-desc">${escapeHtml(t(info?.subtitle || "感谢每一位赞赏与支持「叠号」的朋友"))}</div>
+          <div class="modal-title">♥ ${escapeHtml(t(info?.title || "Special Thanks"))}</div>
+          <div class="modal-desc">${escapeHtml(t(info?.subtitle || "感谢每一赞赏与支持「叠号」的朋友"))}</div>
           ${bodyHtml}
           <div class="community-tip-box">${escapeHtml(t(info?.footerTip || "排名不分先后，名单持续更新中；头像与昵称从远端配置实时同步。"))}</div>
           ${info?.updatedAt ? `<div class="modal-hint">${tHtml("更新时间：{0}", escapeHtml(info.updatedAt))}</div>` : ""}
           <div class="modal-footer">
             <button id="modal-cancel-btn" class="btn" type="button">${tHtml("关闭")}</button>
             <button id="thanks-open-sponsor-btn" class="btn" type="button">${tHtml("Token 赞助")}</button>
-            <button id="thanks-refresh-btn" class="btn primary" type="button" ${modal.loading ? "disabled" : ""}>${modal.loading ? t("刷新中...") : t("刷新名单")}</button>
+            <button id="thanks-refresh-btn" class="btn primary" type="button" ${modal.loading ? "disabled" : ""}>${modal.loading ? t("刷新中...") : t("Refresh list")}</button>
           </div>
         </div>
       </div>
@@ -8276,7 +8276,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                 : `
               <div class="modal-hint">${tHtml("默认仅通过本地局域网点对点直连（3 分钟或最多 3 次拉取后自动关闭）。")}</div>
               <div class="sync-inline-row">
-                <input id="sync-lan-share-pass" class="modal-input" maxlength="64" placeholder="${tHtml("同步口令（留空自动生成 6 位数字 PIN）")}" value="${escapeHtml(modal.lanSharePassDraft)}" autocomplete="off" spellcheck="false" ${busyAny ? "disabled" : ""} />
+                <input id="sync-lan-share-pass" class="modal-input" maxlength="64" placeholder="${tHtml("同步口令（留空自动生成 6 数字 PIN）")}" value="${escapeHtml(modal.lanSharePassDraft)}" autocomplete="off" spellcheck="false" ${busyAny ? "disabled" : ""} />
                 <button id="sync-lan-start-btn" class="btn primary" type="button" ${busyAny ? "disabled" : ""}>${modal.lanShareBusy ? t("开启中...") : shareInfo && !isRelayActive ? t("重新开启") : t("开启共享")}</button>
               </div>
             `
@@ -8443,7 +8443,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
               <span>${tHtml("后台自动备份包含全量配置（Cookie + 内置大脑 + MCP + 网关 / IM + 代理池）")}</span>
             </label>
             <div class="sync-inline-row">
-              <input id="sync-webdav-sync-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("设置端到端加密口令（至少 4 位，本机加密不传服务端）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
+              <input id="sync-webdav-sync-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("设置端到端加密口令（至少 4 ，本机加密不传服务端）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
               <button id="sync-webdav-auto-save-btn" class="btn primary" type="button" ${busyAny ? "disabled" : ""}>${modal.webdavAutoSaving ? t("保存中...") : syncActive ? t("保存设置") : t("开启官方同步")}</button>
             </div>
           </div>
@@ -8534,7 +8534,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
               <span>${tHtml("后台自动备份包含全量配置（Cookie + 内置大脑 + MCP + 网关 / IM + 代理池）")}</span>
             </label>
             <div class="sync-inline-row">
-              <input id="sync-webdav-sync-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("端到端加密口令（至少 4 位，本机加密不传服务端）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
+              <input id="sync-webdav-sync-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("端到端加密口令（至少 4 ，本机加密不传服务端）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
               <button id="sync-webdav-auto-save-btn" class="btn primary" type="button" ${busyAny ? "disabled" : ""}>${modal.webdavAutoSaving ? t("保存中...") : t("保存设置")}</button>
             </div>
           </div>
@@ -8552,15 +8552,15 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                 <button class="cloud-provider-tab ${modal.selfHostedAuthMode === "register" ? "active" : ""}" data-sh-auth-mode="register" type="button" ${busyAny ? "disabled" : ""}>${tHtml("注册新账号")}</button>
               </div>
               <div class="sync-inline-row">
-                <input id="sync-webdav-user" class="modal-input" maxlength="64" placeholder="${tHtml("同步用户名（3~64 位）")}" value="${escapeHtml(modal.webdavUserDraft)}" autocomplete="off" spellcheck="false" ${busyAny ? "disabled" : ""} />
-                <input id="sync-sh-pass" class="modal-input" type="password" maxlength="256" placeholder="${tHtml("账号登录密码（至少 6 位）")}" value="${escapeHtml(modal.selfHostedPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
+                <input id="sync-webdav-user" class="modal-input" maxlength="64" placeholder="${tHtml("同步用户名（3~64 ）")}" value="${escapeHtml(modal.webdavUserDraft)}" autocomplete="off" spellcheck="false" ${busyAny ? "disabled" : ""} />
+                <input id="sync-sh-pass" class="modal-input" type="password" maxlength="256" placeholder="${tHtml("账号登录密码（至少 6 ）")}" value="${escapeHtml(modal.selfHostedPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
               </div>
               ${
                 modal.selfHostedAuthMode === "register"
                   ? `<input id="sync-sh-invite" class="modal-input" maxlength="128" placeholder="${tHtml("注册邀请码（若服务端未设置 INVITE_CODE 可留空）")}" value="${escapeHtml(modal.selfHostedInviteDraft)}" autocomplete="off" spellcheck="false" ${busyAny ? "disabled" : ""} />`
                   : ""
               }
-              <input id="sync-sh-e2ee-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("端到端加密口令（至少 4 位，本机加密不传服务端）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
+              <input id="sync-sh-e2ee-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("端到端加密口令（至少 4 ，本机加密不传服务端）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
               <div class="sync-ops-row">
                 <button id="sync-sh-submit-btn" class="btn primary" type="button" ${busyAny ? "disabled" : ""}>${modal.selfHostedAuthBusy ? t("连接中...") : modal.selfHostedAuthMode === "register" ? t("注册并连接同步") : t("登录并连接同步")}</button>
               </div>
@@ -8588,7 +8588,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           </div>
           <div class="sync-section">
             <div class="sync-section-title">${tHtml("端到端加密上传与合并")}</div>
-            <input id="sync-webdav-sync-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("设置/输入端到端加密口令（至少 4 位，两端需一致）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
+            <input id="sync-webdav-sync-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("设置/输入端到端加密口令（至少 4 ，两端需一致）")}" value="${escapeHtml(modal.webdavSyncPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
             <div class="sync-ops-row">
               <button id="sync-webdav-push-btn" class="btn primary" type="button" ${busyAny ? "disabled" : ""}>${modal.webdavPushBusy ? t("加密上传中...") : t("加密上传到云端")}</button>
               <button id="sync-webdav-pull-btn" class="btn" type="button" ${busyAny ? "disabled" : ""}>${modal.webdavPullBusy ? t("拉取解密中...") : t("从云端拉取并合并")}</button>
@@ -8649,7 +8649,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
             <div class="sync-section-title">${tHtml("导出加密备份（.maam）")}</div>
             <div class="modal-hint">${tHtml("AES-256-GCM 端到端加密包含所有账号、时区、群聊与 Cookie 登录态（代理配置按上方开关决定）。")}</div>
             <div class="sync-inline-row">
-              <input id="sync-file-export-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("设置加密口令（至少 4 位）")}" value="${escapeHtml(modal.fileExportPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
+              <input id="sync-file-export-pass" class="modal-input" type="password" maxlength="128" placeholder="${tHtml("设置加密口令（至少 4 ）")}" value="${escapeHtml(modal.fileExportPassDraft)}" autocomplete="off" ${busyAny ? "disabled" : ""} />
               <button id="sync-file-export-btn" class="btn primary" type="button" ${busyAny ? "disabled" : ""}>${modal.fileExportBusy ? t("导出中...") : t("导出备份")}</button>
             </div>
             ${
@@ -8657,7 +8657,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                 ? `
               <div class="modal-hint">${tHtml("已加密 {0} 个账号（{1} 个含 Cookie）。{2}", exportRes.accountCount, exportRes.cookieAccountCount, exportRes.savedPath ? `<br/>${tHtml("已保存：")}<code>${escapeHtml(exportRes.savedPath)}</code>` : "")}</div>
               <div class="sync-ops-row">
-                ${exportRes.downloadId != null ? `<button id="sync-file-reveal-btn" class="mini-btn" type="button">${tHtml("打开文件位置")}</button>` : ""}
+                ${exportRes.downloadId != null ? `<button id="sync-file-reveal-btn" class="mini-btn" type="button">${tHtml("打开文件置")}</button>` : ""}
                 ${!exportRes.savedPath ? `<button id="sync-file-download-btn" class="mini-btn" type="button">${tHtml("保存 .maam 文件")}</button>` : ""}
                 <button id="sync-file-copy-btn" class="mini-btn" type="button">${tHtml("复制密文")}</button>
               </div>
@@ -8887,7 +8887,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
       </label>
       <div class="setting-field">
         <div class="setting-field-head">
-          <label class="modal-desc" for="modal-download-directory">${tHtml("文件下载位置")}</label>
+          <label class="modal-desc" for="modal-download-directory">${tHtml("文件下载置")}</label>
         </div>
         <input id="modal-download-directory" class="modal-input" readonly value="${escapeHtml(modal.downloadDirectory || t("系统默认下载目录"))}" />
         <div class="preset-chips">
@@ -8963,7 +8963,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
             )
             .join("")}
         </div>
-        <div class="modal-hint">${tHtml("超过此时长未使用的后台网页将自动释放（最低保留一半热槽位，切入群聊不再清空）；设为 0 表示不自动回收。")}</div>
+        <div class="modal-hint">${tHtml("超过此时长未使用的后台网页将自动释放（最低保留一半热槽，切入群聊不再清空）；设为 0 表示不自动回收。")}</div>
       </div>
       ${
         mhAccounts.length > 0
@@ -9114,7 +9114,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
         ${modal.bridgeStatus?.lastError ? `<div class="modal-hint error-hint">${escapeHtml(tBackend(modal.bridgeStatus.lastError))}</div>` : ""}
         ${modal.bridgeMessage ? `<div class="modal-hint ok-hint">${escapeHtml(modal.bridgeMessage)}</div>` : ""}
         <div class="modal-hint">${tHtml(
-          "安装步骤：① 点「一键准备扩展目录」（自动定位并选中 {0} 文件夹）；② 点「复制 chrome://extensions」在 Chrome / Edge 打开并开启右上角「开发者模式」；③ 直接把选中的 {0} 文件夹拖进扩展页面（或点「加载未打包的扩展程序」选中该文件夹），再把上方端口与配对密钥填入扩展。",
+          "安装步骤：① 点「一键准备扩展目录」（自动定并选中 {0} 文件夹）；② 点「复制 chrome://extensions」在 Chrome / Edge 打开并开启右上角「开发者模式」；③ 直接把选中的 {0} 文件夹拖进扩展页面（或点「加载未打包的扩展程序」选中该文件夹），再把上方端口与配对密钥填入扩展。",
           "<code>browser-extension</code>"
         )}</div>
       </div>
@@ -9242,7 +9242,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           </div>
         </div>
         <div class="notify-sound-row">
-          <span class="notify-sound-label">${tHtml("常用档位")}</span>
+          <span class="notify-sound-label">${tHtml("常用档")}</span>
           <div class="notify-sound-presets">
             ${(() => {
               const currentZoom = modal.uiZoomPercent;
@@ -9273,7 +9273,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
         ${desktopSocialEnabled ? `
         <div class="appearance-row-head" style="padding-top:10px;border-top:1px solid var(--wx-border);margin-top:8px;">
           <div>
-            <div class="appearance-title">${tHtml("侧栏停靠位置")}</div>
+            <div class="appearance-title">${tHtml("侧栏停靠置")}</div>
             <div class="appearance-sub">${tHtml("两侧分栏在宽屏默认并排显示；收归左侧栏将在左侧导航栏顶部切换，也可在侧栏顶部一键互切")}</div>
           </div>
           <div class="appearance-seg" role="group">
@@ -10664,7 +10664,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card filter-cfg-modal-card">
           <div class="modal-title">${tHtml("自定义顶部筛选标签")}</div>
-          <div class="modal-desc">${tHtml("勾选要显示的平台或分组，使用上下按钮调整先后顺序（「全部」固定在首位）。")}</div>
+          <div class="modal-desc">${tHtml("勾选要显示的平台或分组，使用上下按钮调整先后顺序（「全部」固定在首）。")}</div>
           <div class="filter-cfg-list">${rowsHtml}</div>
           <div class="modal-footer brain-footer">
             <div class="brain-footer-left">
@@ -11028,7 +11028,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                     `
                     : `
                       <textarea id="pool-proxies-input" class="modal-input pool-textarea" rows="4" placeholder="http://{account}:TOKEN@127.0.0.1:2260&#10;https://user:pass@proxy.example.com:8443&#10;http://127.0.0.1:17891-17895&#10;socks5://user:pass@1.2.3.4:1080" spellcheck="false" ${saving ? "disabled" : ""}>${escapeHtml(ppModal.proxiesDraft)}</textarea>
-                      <div class="modal-hint">${tHtml("支持纯动态入口（如 socks5://user:pass@host:1000）及模板占位符：{0}（按账号粘性会话，可一键换 IP）、{1}（按连接随机换 IP）", "<code>{session}</code>", "<code>{rand}</code>")}</div>
+                      <div class="modal-hint">${tHtml("支持纯动态入口（如 socks5://user:pass@host:1000）及模板占符：{0}（按账号粘性会话，可一键换 IP）、{1}（按连接随机换 IP）", "<code>{session}</code>", "<code>{rand}</code>")}</div>
                       ${
                         ppModal.testResults && ppModal.testResults.length > 0
                           ? `<div class="pool-test-list">
@@ -11730,11 +11730,11 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
             <div class="account-form-grid">
               <label class="modal-field">
                 <span>${tHtml("用户名")}</span>
-                <input id="account-username-input" class="modal-input" maxlength="64" autocomplete="username" autocapitalize="none" placeholder="${tHtml("3~64 位字母、数字或 . _ - @")}" value="${escapeHtml(aModal.username)}" ${anyBusy ? "disabled" : ""} />
+                <input id="account-username-input" class="modal-input" maxlength="64" autocomplete="username" autocapitalize="none" placeholder="${tHtml("3~64 字母、数字或 . _ - @")}" value="${escapeHtml(aModal.username)}" ${anyBusy ? "disabled" : ""} />
               </label>
               <label class="modal-field">
                 <span>${tHtml("密码")}</span>
-                <input id="account-password-input" class="modal-input" type="password" maxlength="256" autocomplete="${isReg ? "new-password" : "current-password"}" placeholder="${tHtml("至少 6 位字符")}" value="${escapeHtml(aModal.password)}" ${anyBusy ? "disabled" : ""} />
+                <input id="account-password-input" class="modal-input" type="password" maxlength="256" autocomplete="${isReg ? "new-password" : "current-password"}" placeholder="${tHtml("至少 6 字符")}" value="${escapeHtml(aModal.password)}" ${anyBusy ? "disabled" : ""} />
               </label>
               ${
                 isReg
@@ -12272,7 +12272,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
               : lastMsg.media && lastMsg.media.length > 0
                 ? t("{0}: [附件 {1}]", lastSenderName, lastMsg.media.length)
                 : t("{0} 正在回复…", lastSenderName)
-      : t("{0} 位成员 · 点击开始群聊", g.members.length);
+      : t("{0} 成员 · 点击开始群聊", g.members.length);
     const timeText = latestGroupTs ? formatShortTime(latestGroupTs) : "";
     const unread = getUnreadCount(unreadKeyForGroup(g.id));
     const id = `group:${g.id}`;
@@ -24213,8 +24213,8 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
       }
       if (modal === cur) {
         cur.bridgeMessage = copied
-          ? t("已定位 browser-extension 文件夹（路径已复制，可直接拖进 Chrome 扩展页）：{0}", dir)
-          : t("已定位扩展文件夹：{0}", dir);
+          ? t("已定 browser-extension 文件夹（路径已复制，可直接拖进 Chrome 扩展页）：{0}", dir)
+          : t("已定扩展文件夹：{0}", dir);
         render();
       }
     } catch (err) {
