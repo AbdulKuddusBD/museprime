@@ -1,35 +1,64 @@
 <div align="center">
 
-# ✨ MusePrime
+# MusePrime
 
-**One app. Every Muse account. Zero tab chaos.**
+<img src="public/museprime-logo.png" alt="MusePrime logo" width="160" />
+
+### One app. Every Muse account. Zero tab chaos.
+
+**Free, forever. No ads, no trial, no sign-up beyond your own Muse accounts.**
+
+[![Download for Windows](https://img.shields.io/badge/Download_for-Windows-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/shihabx01/museprime/releases/tag/v0.9.5)
+[![GitHub Release](https://img.shields.io/github/v/release/shihabx01/museprime?style=for-the-badge&color=10b981)](https://github.com/shihabx01/museprime/releases)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge)](LICENSE)
 
 [![Windows build](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Tauri](https://img.shields.io/badge/Built_with-Tauri_2-24C8DB.svg)](https://tauri.app)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-lightgrey.svg)](#-download)
+[![Stars](https://img.shields.io/github/stars/shihabx01/museprime?style=social)](https://github.com/shihabx01/museprime/stargazers)
 
-MusePrime is a sleek, Muse-only multi-account manager.
-Sign in with multiple Muse accounts, switch between them in one click,
-and keep every conversation in its own clean workspace.
+⭐ Like it? Give it a star — stars are how people find it.
+
+<img src="docs/screenshots/windows-muse.png" alt="MusePrime on Windows" width="820" />
+
+**Windows 10 & 11 (x64)** · Android build from source · Built with Tauri 2 + Rust
 
 </div>
 
 > [!WARNING]
 > MusePrime is an **unofficial** client and is **not affiliated with or endorsed by Meta**.
 > Signing in with a Muse account is at your own risk and may violate the service's terms.
-> Never test it with an account you cannot afford to lose.
+> Never test it with an account you cannot afford to lose. The installer is not code-signed,
+> so Windows SmartScreen may warn — choose **More info → Run anyway** only if you trust this build.
 
 ---
 
-## 🚀 Features
+<table>
+<tr>
+<td align="center" width="25%">
 
-- 👥 **Multi-account** — add several Muse accounts, switch instantly
-- 🗂️ **Isolated sessions** — every account keeps its own login and data
-- 💬 **Native chat experience** — the real Muse interface, no browser tabs
-- 🖥️ **Desktop + mobile** — Windows installer and Android build from one codebase
-- 🎨 **Clean, premium UI** — dark, minimal, fast (Tauri 2 + Rust)
-- 🔒 **Local-first** — your sessions stay on your device
+### 👥 Multi-account
+Add several Muse accounts, switch in one click
+
+</td>
+<td align="center" width="25%">
+
+### 🗂️ Isolated
+Every account keeps its own login and data
+
+</td>
+<td align="center" width="25%">
+
+### 💬 Native chat
+The real Muse interface, no browser tabs
+
+</td>
+<td align="center" width="25%">
+
+### 🔒 Local-first
+Sessions stay on your device, no cloud
+
+</td>
+</tr>
+</table>
 
 ## 📸 Screenshots
 
@@ -39,10 +68,10 @@ and keep every conversation in its own clean workspace.
 
 ## ⬇️ Download
 
-- **Windows** — grab the NSIS installer from the latest
-  [Windows build](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml)
-  run (Artifacts section), or from Releases once published.
-- **Android** — build from source (below) until the first signed release.
+| Platform | Download |
+| --- | --- |
+| 🪟 Windows 10 / 11 (x64) | [MusePrime_0.9.5_x64-setup.exe](https://github.com/shihabx01/museprime/releases/tag/v0.9.5) |
+| 🤖 Android | Build from source (below) until the first signed release |
 
 ## 🛠️ Building
 
@@ -77,7 +106,6 @@ If MusePrime is useful to you, you can support its development via
 <img src="public/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" width="260" />
 </div>
 
-
 ## 👥 Contributors
 
 | Maintainer | AI Co-author |
@@ -91,12 +119,14 @@ MusePrime is a Muse-only fork of
 by **ldjx7**, used under the **Apache License 2.0** — all original copyright
 and license notices are retained. See [LICENSE](LICENSE) for the full text.
 
-Fork changes: rebranded to MusePrime (`com.museprime.app`), only the Muse
-provider is registered, upstream sponsor/community links removed, and the
-updater endpoints blanked until MusePrime has its own releases.
+Fork changes: rebranded to MusePrime (`com.museprime.app`) with its own logo,
+only the Muse provider is registered, upstream sponsor/community links removed,
+and the updater endpoints blanked until MusePrime has its own releases.
 
 <div align="center">
 
 Made with ❤️ for the Muse community
+
+[⬇️ Download](https://github.com/shihabx01/museprime/releases) · [📸 Screenshots](#-screenshots) · [🛠️ Building](#️-building) · [💛 Support](#-support--sponsor)
 
 </div>
