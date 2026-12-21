@@ -3,7 +3,12 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/android-build.yml"]
+    paths:
+      - ".github/workflows/android-build.yml"
+      - "scripts/sync-android-resources.mjs"
+      - "src-tauri/icons/**"
+      - "src-tauri/tauri.conf.json"
+      - "src-tauri/tauri.android.conf.json"
 permissions:
   contents: write
   actions: read
@@ -34,6 +39,8 @@ jobs:
           f=pathlib.Path("src-tauri/gen/android/app/build.gradle.kts")
           s=f.read_text()
           if "keystore.properties" not in s:
+              assert "android {" in s, "Expected 'android {' block in build.gradle.kts"
+              assert 'getByName("release") {' in s, 'Expected getByName("release") block in build.gradle.kts'
               s=s.replace("android {", '''android {
               signingConfigs {
                   create("release") {
@@ -48,7 +55,9 @@ jobs:
               }''',1)
               s=s.replace('getByName("release") {','getByName("release") { signingConfig = signingConfigs.getByName("release")',1)
               f.write_text(s)
-          print(f.read_text()[:2000])
+          patched = f.read_text()
+          assert 'signingConfig = signingConfigs.getByName("release")' in patched, "Release signingConfig patch failed"
+          print(patched[:2000])
           PYEOF
       - name: Generate keystore
         run: |
@@ -61,10 +70,17 @@ jobs:
           EOF
       - name: Build signed APK
         run: npm run tauri -- android build --apk --target aarch64 --ci
-      - name: Collect APK
+      - name: Collect & verify signed APK
         run: |
           mkdir -p out
-          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          apk=$(find src-tauri/gen/android/app/build/outputs/apk -type f -name '*.apk' ! -name '*-unsigned.apk' | sort | head -1)
+          if [ -z "$apk" ]; then
+            echo "ERROR: No signed APK found under build/outputs/apk:" >&2
+            find src-tauri/gen/android/app/build/outputs/apk -type f >&2
+            exit 1
+          fi
+          echo "Using signed APK: $apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
           cp "$apk" out/MusePrime_0.9.5_android.apk
           ls -lh out
       - uses: actions/upload-artifact@v4
