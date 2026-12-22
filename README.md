@@ -42,11 +42,6 @@ no browser tab clutter, no ads, no extra sign-up.
 
 </div>
 
-<br />
-
-> [!WARNING]
-> **Unofficial Client Notice:** MusePrime is an independent open-source project and is **not affiliated with or endorsed by Meta**. Signing in with a Muse account is at your own risk and may violate the service's terms — do not test with an account you cannot afford to lose.
-
 ---
 
 ## ✨ Features
@@ -92,15 +87,8 @@ no browser tab clutter, no ads, no extra sign-up.
 | 🤖 **Android** | Signed APK (`.apk`) | Android 7.0+ (ARM64) | [**MusePrime_0.9.5_android.apk**](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_android.apk) |
 | 🍎 **macOS / iOS** | Source build | macOS 14+ / iOS 16+ | [Build from source](#%EF%B8%8F-building-from-source) |
 
-> **Windows:** The installer is not code-signed yet, so SmartScreen may warn on first run — click **More info → Run anyway**.
-
-<details>
-<summary><strong>Installation tips (Windows SmartScreen & Android APK)</strong></summary>
-
-- **Windows:** The installer is not yet EV code-signed, so Windows SmartScreen may show a warning. Click **More info → Run anyway** only if you downloaded from this repository's official [Releases](https://github.com/shihabx01/museprime/releases) page.
-- **Android:** Enable **Install unknown apps** for your browser or file manager when prompted, then tap `MusePrime_0.9.5_android.apk` to install.
-
-</details>
+> **Windows:** Installer is not code-signed yet — if SmartScreen prompts, click **More info → Run anyway**.  
+> **Android:** Allow **Install unknown apps** when prompted, then tap `MusePrime_0.9.5_android.apk`.
 
 ---
 
@@ -211,6 +199,8 @@ MusePrime is a Muse-focused fork of [ldjx7/multi-agent-account-manager](https://
 - Rebranded to **MusePrime** (`com.museprime.app`) with custom branding, icons, and signed Android builds
 - Focused exclusively on the **Muse** provider
 - Removed upstream community/sponsor links and blanked upstream updater endpoints
+
+<sub>MusePrime is an independent open-source project and is not affiliated with or endorsed by Meta.</sub>
 
 ---
 
