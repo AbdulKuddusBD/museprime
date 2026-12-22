@@ -80,6 +80,25 @@ no browser tab clutter, no ads, no extra sign-up.
 
 ## ⬇️ Download
 
+<div align="center">
+
+<a href="https://shihabx01.github.io/fdroid-repo/">
+  <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="72" />
+</a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/shihabx01/museprime">
+  <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="72" />
+</a>
+<a href="https://github.com/shihabx01/museprime/releases/latest">
+  <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="72" />
+</a>
+<!-- Enable once IzzyOnDroid #1197 is live:
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.museprime.app">
+  <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="72" />
+</a>
+-->
+
+</div>
+
 | Platform | Package | Requirements | Latest Release |
 | :--- | :--- | :--- | :--- |
 | 🪟 **Windows** | NSIS Installer (`.exe`) | Windows 10 / 11 (x64) | [**Download Latest `.exe`**](https://github.com/shihabx01/museprime/releases/latest) |
@@ -87,7 +106,7 @@ no browser tab clutter, no ads, no extra sign-up.
 | 🍎 **macOS / iOS** | Source build | macOS 14+ / iOS 16+ | [Build from source](#%EF%B8%8F-building-from-source) |
 
 > **Windows:** Installer is not code-signed yet — if SmartScreen prompts, click **More info → Run anyway**.  
-> **Android:** Allow **Install unknown apps** when prompted, then install the signed `.apk`. Future updates install in 1 click directly inside MusePrime!
+> **Android:** Allow **Install unknown apps** when prompted, then install the signed `.apk`. Future updates install in 1 click directly inside MusePrime, F-Droid, or Obtainium!
 
 ---
 
