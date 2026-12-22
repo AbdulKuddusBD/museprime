@@ -8086,7 +8086,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card sponsor-modal-card">
           <div class="modal-title">Support MusePrime</div>
-          <div class="modal-desc">Support MusePrime via Binance Pay — scan the QR code with the Binance app. Thank you!<br><br>Made with ❤️ by <b>Shihab Mahmud</b> 🇧🇩<br><a href="https://github.com/shihabx01" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.facebook.com/ShihabMahmud" target="_blank" rel="noreferrer">Facebook</a></div>
+          <div class="modal-desc">Support MusePrime via Binance Pay — scan the QR code with the Binance app. Thank you!<br><br>Made with ❤️ by <b>Shihab Mahmud</b> 🇧🇩<br><a href="https://github.com/shihabx01" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.facebook.com/rm.shihab.37" target="_blank" rel="noreferrer">Facebook</a></div>
           <div class="sponsor-qr-grid">
             <img class="sponsor-qr-img" src="/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" />
           </div>
