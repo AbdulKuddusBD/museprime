@@ -92,6 +92,8 @@ no browser tab clutter, no ads, no extra sign-up.
 | 🤖 **Android** | Signed APK (`.apk`) | Android 7.0+ (ARM64) | [**MusePrime_0.9.5_android.apk**](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_android.apk) |
 | 🍎 **macOS / iOS** | Source build | macOS 14+ / iOS 16+ | [Build from source](#%EF%B8%8F-building-from-source) |
 
+> **Windows:** The installer is not code-signed yet, so SmartScreen may warn on first run — click **More info → Run anyway**.
+
 <details>
 <summary><strong>Installation tips (Windows SmartScreen & Android APK)</strong></summary>
 
