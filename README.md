@@ -1,132 +1,223 @@
 <div align="center">
 
-# MusePrime
+<br />
 
-<img src="public/museprime-logo.png" alt="MusePrime logo" width="160" />
+<img src="public/museprime-logo-rounded.png" alt="MusePrime" width="128" height="128" />
+
+# MusePrime
 
 ### One app. Every Muse account. Zero tab chaos.
 
-**Free, forever. No ads, no trial, no sign-up beyond your own Muse accounts.**
+A free, local-first multi-account client for **Muse** on **Windows** and **Android** —<br />
+no browser tab clutter, no ads, no extra sign-up.
 
-[![Download for Windows](https://img.shields.io/badge/Download_for-Windows-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/shihabx01/museprime/releases/tag/v0.9.5)
-[![GitHub Release](https://img.shields.io/github/v/release/shihabx01/museprime?style=for-the-badge&color=10b981)](https://github.com/shihabx01/museprime/releases)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge)](LICENSE)
+<br />
 
+[![Download for Windows](https://img.shields.io/badge/Download_for-Windows_x64-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_x64-setup.exe)
+&nbsp;
+[![Download for Android](https://img.shields.io/badge/Download_for-Android_APK-16a34a?style=for-the-badge&logo=android&logoColor=white)](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_android.apk)
+
+<br />
+
+[![Release](https://img.shields.io/github/v/release/shihabx01/museprime?style=flat-square&color=2563eb&label=Version)](https://github.com/shihabx01/museprime/releases)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-0ea5e9?style=flat-square)](#%EF%B8%8F-download)
+[![License](https://img.shields.io/badge/License-Apache_2.0-10b981?style=flat-square)](LICENSE)
 [![Windows build](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml)
+[![Android build](https://github.com/shihabx01/museprime/actions/workflows/android-build.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/android-build.yml)
 [![Stars](https://img.shields.io/github/stars/shihabx01/museprime?style=social)](https://github.com/shihabx01/museprime/stargazers)
 
-⭐ Like it? Give it a star — stars are how people find it.
+<p>
+  <a href="#-features">Features</a> ·
+  <a href="#-screenshots">Screenshots</a> ·
+  <a href="#%EF%B8%8F-download">Download</a> ·
+  <a href="#%EF%B8%8F-building-from-source">Build</a> ·
+  <a href="#-support--sponsor">Sponsor</a>
+</p>
 
-<img src="docs/screenshots/museprime-main.png" alt="MusePrime on Windows" width="820" />
+<br />
 
-**Windows 10 & 11 (x64)** · Android build from source · Built with Tauri 2 + Rust
+<img src="docs/screenshots/museprime-main.png" alt="MusePrime desktop interface on Windows" width="860" />
+
+<sub>Free & open source · Built with <strong>Tauri 2</strong>, <strong>Rust</strong>, and <strong>React</strong></sub>
 
 </div>
 
+<br />
+
 > [!WARNING]
-> MusePrime is an **unofficial** client and is **not affiliated with or endorsed by Meta**.
-> Signing in with a Muse account is at your own risk and may violate the service's terms.
-> Never test it with an account you cannot afford to lose. The installer is not code-signed,
-> so Windows SmartScreen may warn — choose **More info → Run anyway** only if you trust this build.
+> **Unofficial Client Notice:** MusePrime is an independent open-source project and is **not affiliated with or endorsed by Meta**. Signing in with a Muse account is at your own risk and may violate the service's terms — do not test with an account you cannot afford to lose.
 
 ---
 
+## ✨ Features
+
 <table>
-<tr>
-<td align="center" width="25%">
-
-### 👥 Multi-account
-Add several Muse accounts, switch in one click
-
-</td>
-<td align="center" width="25%">
-
-### 🗂️ Isolated
-Every account keeps its own login and data
-
-</td>
-<td align="center" width="25%">
-
-### 💬 Native chat
-The real Muse interface, no browser tabs
-
-</td>
-<td align="center" width="25%">
-
-### 🔒 Local-first
-Sessions stay on your device, no cloud
-
-</td>
-</tr>
+  <tr>
+    <td align="center" width="33%">
+      <h3>👥 Multi-Account Hub</h3>
+      Run multiple Muse accounts side by side and switch in a single click — no more juggling browser profiles or incognito tabs.
+    </td>
+    <td align="center" width="33%">
+      <h3>🗂️ Isolated Containers</h3>
+      Every account gets its own isolated session storage (WebView2 <code>UserDataFolder</code> on Windows, WebView <code>MULTI_PROFILE</code> on Android).
+    </td>
+    <td align="center" width="33%">
+      <h3>⚡ Native Direct Chat</h3>
+      Fast, lightweight chat experience alongside full WebView fallback whenever you need interactive verification.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <h3>🔒 Local-First & Private</h3>
+      Sessions, cookies, and notes stay strictly on your device. No telemetry, no ads, and no mandatory cloud account.
+    </td>
+    <td align="center" width="33%">
+      <h3>🌐 Per-Account Proxies</h3>
+      Assign dedicated HTTP/HTTPS/SOCKS5 proxies, custom time zones, or import cookies per Muse account cleanly.
+    </td>
+    <td align="center" width="33%">
+      <h3>📱 Desktop + Android</h3>
+      Available as a lightweight native Windows installer and a signed Android APK, with encrypted LAN QR sync & <code>.maam</code> backups.
+    </td>
+  </tr>
 </table>
 
-## 📸 Screenshots
-
-| Desktop | Add account | Support |
-| :---: | :---: | :---: |
-| ![Desktop](docs/screenshots/museprime-main.png) | ![Android accounts](docs/screenshots/museprime-add-account.png) | ![Android chat](docs/screenshots/museprime-support.png) |
+---
 
 ## ⬇️ Download
 
-| Platform | Download |
-| --- | --- |
-| 🪟 Windows 10 / 11 (x64) | [MusePrime_0.9.5_x64-setup.exe](https://github.com/shihabx01/museprime/releases/tag/v0.9.5) |
-| 🤖 Android | Build from source (below) until the first signed release |
+| Platform | Package | Requirements | Direct Download |
+| :--- | :--- | :--- | :--- |
+| 🪟 **Windows** | NSIS Installer (`.exe`) | Windows 10 / 11 (x64) | [**MusePrime_0.9.5_x64-setup.exe**](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_x64-setup.exe) |
+| 🤖 **Android** | Signed APK (`.apk`) | Android 7.0+ (ARM64) | [**MusePrime_0.9.5_android.apk**](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_android.apk) |
+| 🍎 **macOS / iOS** | Source build | macOS 14+ / iOS 16+ | [Build from source](#%EF%B8%8F-building-from-source) |
 
-## 🛠️ Building
+<details>
+<summary><strong>Installation tips (Windows SmartScreen & Android APK)</strong></summary>
 
-Frontend (any OS with Node.js):
+- **Windows:** The installer is not yet EV code-signed, so Windows SmartScreen may show a warning. Click **More info → Run anyway** only if you downloaded from this repository's official [Releases](https://github.com/shihabx01/museprime/releases) page.
+- **Android:** Enable **Install unknown apps** for your browser or file manager when prompted, then tap `MusePrime_0.9.5_android.apk` to install.
+
+</details>
+
+---
+
+## 📸 Screenshots
+
+| Main Workspace | Add Account & Proxy Setup | Support Dialog |
+| :---: | :---: | :---: |
+| ![Main workspace](docs/screenshots/museprime-main.png) | ![Add Muse account modal](docs/screenshots/museprime-add-account.png) | ![Support MusePrime modal](docs/screenshots/museprime-support.png) |
+
+---
+
+## 🧱 Tech Stack
+
+<div align="center">
+
+![Tauri 2](https://img.shields.io/badge/Tauri_2-24C8DB?style=flat-square&logo=tauri&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+
+</div>
+
+---
+
+## 🛠️ Building from Source
+
+<details>
+<summary><strong>Frontend (Node.js 22+)</strong></summary>
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
-Windows desktop app (Windows PC with Rust + MSVC Build Tools + WebView2):
+</details>
+
+<details>
+<summary><strong>Windows Desktop App (Rust + MSVC Build Tools + WebView2)</strong></summary>
 
 ```bash
-npm install
-npm run tauri build
+npm ci
+node scripts/fetch-sing-box.mjs --targets x86_64-pc-windows-msvc
+npm run tauri -- build --target x86_64-pc-windows-msvc --bundles nsis --config src-tauri/tauri.desktop.conf.json
 ```
 
-Android app (Android Studio, SDK + NDK installed):
+</details>
+
+<details>
+<summary><strong>Android APK (JDK 17 + Android SDK/NDK + Rust <code>aarch64-linux-android</code>)</strong></summary>
 
 ```bash
-npm install
-npm run tauri android init   # first time only
-npm run tauri android build
+npm ci
+npm run tauri -- android init --ci --skip-targets-install
+npm run tauri -- android build --apk --target aarch64
 ```
+
+</details>
+
+<details>
+<summary><strong>iOS IPA (macOS + Xcode + <code>xcodegen</code>)</strong></summary>
+
+```bash
+npm ci
+./scripts/build-ios-ipa.sh
+```
+
+</details>
+
+---
 
 ## 💛 Support / Sponsor
 
-If MusePrime is useful to you, you can support its development via
-**Binance Pay** — scan the QR code below with the Binance app. Thank you!
+If MusePrime saves you time, you can support its development via **Binance Pay** — scan the QR code below with the Binance app. Every bit helps, and starring the repo is free and hugely appreciated!
 
 <div align="center">
-<img src="public/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" width="260" />
+  <img src="public/sponsor-binance.png" alt="Binance Pay QR code to support MusePrime" width="240" />
 </div>
+
+---
 
 ## 👥 Contributors
 
-| Maintainer | AI Co-author |
-| :---: | :---: |
-| [![shihabx01](https://github.com/shihabx01.png?size=80)](https://github.com/shihabx01)<br>**[Shihab Mahmud](https://github.com/shihabx01)** | ✨<br>**Muse Spark**<br><sub>by Meta</sub> |
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/shihabx01">
+        <img src="https://github.com/shihabx01.png?size=96" width="76" alt="Shihab Mahmud" /><br />
+        <sub><b>Shihab Mahmud</b></sub>
+      </a><br />
+      <sub>Maintainer</sub>
+    </td>
+    <td align="center">
+      ✨<br />
+      <sub><b>Muse Spark</b></sub><br />
+      <sub>AI Co-author</sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## 🙏 Credit & License
 
-MusePrime is a Muse-only fork of
-[ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager)
-by **ldjx7**, used under the **Apache License 2.0** — all original copyright
-and license notices are retained. See [LICENSE](LICENSE) for the full text.
+MusePrime is a Muse-focused fork of [ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager) by **ldjx7**, licensed under the **Apache License 2.0**. All original copyright and license notices are preserved — see [LICENSE](LICENSE) for full details.
 
-Fork changes: rebranded to MusePrime (`com.museprime.app`) with its own logo,
-only the Muse provider is registered, upstream sponsor/community links removed,
-and the updater endpoints blanked until MusePrime has its own releases.
+**Key fork changes:**
+- Rebranded to **MusePrime** (`com.museprime.app`) with custom branding, icons, and signed Android builds
+- Focused exclusively on the **Muse** provider
+- Removed upstream community/sponsor links and blanked upstream updater endpoints
+
+---
 
 <div align="center">
 
-Made with ❤️ by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩 for the Muse community
+⭐ **If you find MusePrime useful, consider giving this repo a star!**
 
-[⬇️ Download](https://github.com/shihabx01/museprime/releases) · [📸 Screenshots](#-screenshots) · [🛠️ Building](#️-building) · [💛 Support](#-support--sponsor)
+Made with ❤️ by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩
+
+[Releases](https://github.com/shihabx01/museprime/releases) · [Report a Bug](https://github.com/shihabx01/museprime/issues/new?template=bug_report.yml) · [Request a Feature](https://github.com/shihabx01/museprime/issues/new?template=feature_request.yml) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
