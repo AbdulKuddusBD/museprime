@@ -13,17 +13,16 @@ no browser tab clutter, no ads, no extra sign-up.
 
 <br />
 
-[![Download for Windows](https://img.shields.io/badge/Download_for-Windows_x64-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_x64-setup.exe)
+[![Download for Windows](https://img.shields.io/badge/Download_for-Windows_x64-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/shihabx01/museprime/releases/latest)
 &nbsp;
-[![Download for Android](https://img.shields.io/badge/Download_for-Android_APK-16a34a?style=for-the-badge&logo=android&logoColor=white)](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_android.apk)
+[![Download for Android](https://img.shields.io/badge/Download_for-Android_APK-16a34a?style=for-the-badge&logo=android&logoColor=white)](https://github.com/shihabx01/museprime/releases/latest)
 
 <br />
 
 [![Release](https://img.shields.io/github/v/release/shihabx01/museprime?style=flat-square&color=2563eb&label=Version)](https://github.com/shihabx01/museprime/releases)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-0ea5e9?style=flat-square)](#%EF%B8%8F-download)
 [![License](https://img.shields.io/badge/License-Apache_2.0-10b981?style=flat-square)](LICENSE)
-[![Windows build](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/windows-build.yml)
-[![Android build](https://github.com/shihabx01/museprime/actions/workflows/android-build.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/android-build.yml)
+[![Build & Release](https://github.com/shihabx01/museprime/actions/workflows/release.yml/badge.svg)](https://github.com/shihabx01/museprime/actions/workflows/release.yml)
 [![Stars](https://img.shields.io/github/stars/shihabx01/museprime?style=social)](https://github.com/shihabx01/museprime/stargazers)
 
 <p>
@@ -81,14 +80,14 @@ no browser tab clutter, no ads, no extra sign-up.
 
 ## ⬇️ Download
 
-| Platform | Package | Requirements | Direct Download |
+| Platform | Package | Requirements | Latest Release |
 | :--- | :--- | :--- | :--- |
-| 🪟 **Windows** | NSIS Installer (`.exe`) | Windows 10 / 11 (x64) | [**MusePrime_0.9.5_x64-setup.exe**](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_x64-setup.exe) |
-| 🤖 **Android** | Signed APK (`.apk`) | Android 7.0+ (ARM64) | [**MusePrime_0.9.5_android.apk**](https://github.com/shihabx01/museprime/releases/download/v0.9.5/MusePrime_0.9.5_android.apk) |
+| 🪟 **Windows** | NSIS Installer (`.exe`) | Windows 10 / 11 (x64) | [**Download Latest `.exe`**](https://github.com/shihabx01/museprime/releases/latest) |
+| 🤖 **Android** | Signed APK (`.apk`) | Android 7.0+ (ARM64) | [**Download Latest `.apk`**](https://github.com/shihabx01/museprime/releases/latest) |
 | 🍎 **macOS / iOS** | Source build | macOS 14+ / iOS 16+ | [Build from source](#%EF%B8%8F-building-from-source) |
 
 > **Windows:** Installer is not code-signed yet — if SmartScreen prompts, click **More info → Run anyway**.  
-> **Android:** Allow **Install unknown apps** when prompted, then tap `MusePrime_0.9.5_android.apk`.
+> **Android:** Allow **Install unknown apps** when prompted, then install the signed `.apk`. Future updates install in 1 click directly inside MusePrime!
 
 ---
 
@@ -198,7 +197,7 @@ MusePrime is a Muse-focused fork of [ldjx7/multi-agent-account-manager](https://
 **Key fork changes:**
 - Rebranded to **MusePrime** (`com.museprime.app`) with custom branding, icons, and signed Android builds
 - Focused exclusively on the **Muse** provider
-- Removed upstream community/sponsor links and blanked upstream updater endpoints
+- Removed upstream community/sponsor links and connected in-app auto-updater to MusePrime GitHub Releases (`latest.json`)
 
 <sub>MusePrime is an independent open-source project and is not affiliated with or endorsed by Meta.</sub>
 
