@@ -48,30 +48,30 @@ no browser tab clutter, no ads, no extra sign-up.
 <table>
   <tr>
     <td align="center" width="33%">
-      <h3>👥 Multi-Account Hub</h3>
-      Run multiple Muse accounts side by side and switch in a single click — no more juggling browser profiles or incognito tabs.
+      <h3>∞ Unlimited Multi-AI Hub</h3>
+      Run unlimited accounts across <b>Muse, ChatGPT, Gemini, Claude, DeepSeek, Grok, Manus &amp; Perplexity</b> in one clean workspace — 100% free, zero 8-account paywall.
     </td>
     <td align="center" width="33%">
       <h3>🗂️ Isolated Containers</h3>
-      Every account gets its own isolated session storage (WebView2 <code>UserDataFolder</code> on Windows, WebView <code>MULTI_PROFILE</code> on Android).
+      Every account gets its own isolated session storage (WebView2 <code>UserDataFolder</code> on Windows, WebView <code>MULTI_PROFILE</code> on Android) with <code>Work / Personal / Research / Creator</code> category tags.
     </td>
     <td align="center" width="33%">
-      <h3>⚡ Native Direct Chat</h3>
-      Fast, lightweight chat experience alongside full WebView fallback whenever you need interactive verification.
+      <h3>📡 Broadcast &amp; Compare</h3>
+      Send one prompt across multiple AI accounts at once, compare 2–4 AI answers side by side, and save winning comparisons straight to Notes.
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <h3>🔒 Local-First & Private</h3>
-      Sessions, cookies, and notes stay strictly on your device. No telemetry, no ads, and no mandatory cloud account.
+      <h3>🔒 Privacy PIN Lock</h3>
+      Protect all logged-in AI sessions with a local SHA-256 4-digit PIN lock. Zero telemetry, zero ads, and encrypted local backups.
     </td>
     <td align="center" width="33%">
       <h3>🌐 Per-Account Proxies</h3>
-      Assign dedicated HTTP/HTTPS/SOCKS5 proxies, custom time zones, or import cookies per Muse account cleanly.
+      Assign dedicated HTTP/HTTPS/SOCKS5 proxies, custom time zones, or import cookies per account cleanly.
     </td>
     <td align="center" width="33%">
       <h3>📱 Desktop + Android</h3>
-      Available as a lightweight native Windows installer and a signed Android APK, with encrypted LAN QR sync & <code>.maam</code> backups.
+      Lightweight native Windows installer and signed Android APK, with Prompt Templates, Global Notebook, and encrypted LAN/WebDAV sync.
     </td>
   </tr>
 </table>
@@ -91,11 +91,6 @@ no browser tab clutter, no ads, no extra sign-up.
 <a href="https://github.com/shihabx01/museprime/releases/latest">
   <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="72" />
 </a>
-<!-- Enable once IzzyOnDroid #1197 is live:
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.museprime.app">
-  <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="72" />
-</a>
--->
 
 </div>
 
@@ -112,7 +107,14 @@ no browser tab clutter, no ads, no extra sign-up.
 
 ## 📸 Screenshots
 
-| Main Workspace | Add Account & Proxy Setup | Support Dialog |
+<div align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="MusePrime Home Hub" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="MusePrime Multi-AI Accounts" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="MusePrime Side-by-Side Compare" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="MusePrime Dark Mode Connected Accounts" />
+</div>
+
+| Desktop Main Workspace | Add Account & Proxy Setup | Support Dialog |
 | :---: | :---: | :---: |
 | ![Main workspace](docs/screenshots/museprime-main.png) | ![Add Muse account modal](docs/screenshots/museprime-add-account.png) | ![Support MusePrime modal](docs/screenshots/museprime-support.png) |
 
