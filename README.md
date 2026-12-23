@@ -108,10 +108,10 @@ no browser tab clutter, no ads, no extra sign-up.
 ## 📸 Screenshots
 
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="MusePrime Home Hub" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="MusePrime Multi-AI Accounts" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="MusePrime Side-by-Side Compare" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="MusePrime Dark Mode Connected Accounts" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="MusePrime Home Hub — Unlimited AI Accounts" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="MusePrime 14 Connected Multi-AI Accounts" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="MusePrime Broadcast Prompt to 6 AIs" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="MusePrime Side-by-Side AI Compare" />
 </div>
 
 | Desktop Main Workspace | Add Account & Proxy Setup | Support Dialog |
