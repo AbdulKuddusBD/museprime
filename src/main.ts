@@ -51,6 +51,31 @@ if (typeof window !== "undefined") {
   });
 }
 import "./styles.css";
+import "./prime_hub.css";
+import {
+  ICON_PH_ACCOUNTS,
+  ICON_PH_BROADCAST,
+  ICON_PH_COMPARE,
+  ICON_PH_HOME,
+  ICON_PH_LOCK,
+  bindPrimeHubEvents,
+  detectAiBrandKey,
+  getAccountCategory,
+  getActiveAccountsCategory,
+  initPrimeHubState,
+  isPrivacyLocked,
+  isPrivacyModalOpen,
+  isPrivacyPinEnabled,
+  renderCategoryFilterBar,
+  renderPrimeBroadcastView,
+  renderPrimeCompareView,
+  renderPrimeHomeView,
+  renderPrivacyLockOverlay,
+  renderPrivacyPinModal,
+  renderProviderBrandBadge,
+  type PrimeSitePreset,
+} from "./prime_hub";
+initPrimeHubState();
 import {
   attachLiquidLens,
   animateModalMorphClose,
@@ -2088,6 +2113,8 @@ const CUSTOM_SITE_PRESETS: Array<{ name: string; shortName: string; entryUrl: st
   { name: "Claude", shortName: "Claude", entryUrl: "https://claude.ai/", allowedHosts: "accounts.google.com" },
   { name: "Gemini", shortName: "Gemini", entryUrl: "https://gemini.google.com/", allowedHosts: "accounts.google.com" },
   { name: "DeepSeek", shortName: "DS", entryUrl: "https://chat.deepseek.com/", allowedHosts: "" },
+  { name: "Manus", shortName: "Manus", entryUrl: "https://manus.im/", allowedHosts: "manus.im, accounts.google.com" },
+  { name: "Perplexity", shortName: "Pplx", entryUrl: "https://www.perplexity.ai/", allowedHosts: "perplexity.ai, accounts.google.com" },
   { name: "Kimi", shortName: "Kimi", entryUrl: "https://kimi.moonshot.cn/", allowedHosts: "kimi.com" },
   { name: "Grok", shortName: "Grok", entryUrl: "https://grok.com/", allowedHosts: "x.ai, accounts.x.ai" },
 ];
@@ -2589,8 +2616,8 @@ let optimisticSwitching: AccountKey | null = null;
 let busy = false;
 let viewMode: "provider" | "groups" = "provider";
 let mobileGroupListOpen = false;
-type MobileTab = "messages" | "contacts" | "me";
-let mobileTab: MobileTab = "messages";
+type MobileTab = "home" | "messages" | "broadcast" | "compare" | "contacts" | "me";
+let mobileTab: MobileTab = "home";
 let mobileQuickMenuOpen = false;
 let mobileContactQuery = "";
 let mobileMessagesQuery = "";
@@ -3587,6 +3614,11 @@ function syncDesktopOverlayActive(): void {
   const shouldHide =
     modal.kind !== "none" ||
     hasActiveExtensionModal() ||
+    desktopTab === "hub" ||
+    desktopTab === "broadcast" ||
+    desktopTab === "compare" ||
+    isPrivacyLocked() ||
+    isPrivacyModalOpen() ||
     Boolean(findDesktopExtensionTab(desktopTab)?.hidesNativeWebview) ||
     !isDesktopSplitLeftVisible();
   if (lastSyncedDesktopOverlayActive === shouldHide) return;
@@ -4652,6 +4684,10 @@ function renderDesktopTopCapsuleBar(state: ManagerSnapshot): string {
         ${renderAppLogoSvg("glass-topbar-brand-img")}
         <span class="glass-topbar-title">${"MusePrime"}</span>
         <div class="lg-topbar-nav-chips">
+          <button class="lg-topbar-chip ${desktopTab === "hub" ? "active" : ""}" data-desktop-tab="hub" type="button">Hub</button>
+          <button class="lg-topbar-chip ${desktopTab === "chats" ? "active" : ""}" data-desktop-tab="chats" type="button">Chats</button>
+          <button class="lg-topbar-chip ${desktopTab === "broadcast" ? "active" : ""}" data-desktop-tab="broadcast" type="button">Broadcast</button>
+          <button class="lg-topbar-chip ${desktopTab === "compare" ? "active" : ""}" data-desktop-tab="compare" type="button">Compare</button>
           <button class="lg-topbar-chip ${desktopTab === "contacts" ? "active" : ""}" data-desktop-tab="contacts" type="button">${tHtml("通讯录")}</button>
           <button class="lg-topbar-chip ${desktopTab === "pools" ? "active" : ""}" data-desktop-tab="pools" type="button">${tHtml("代理池")}</button>
           <button class="lg-topbar-chip ${desktopTab === "notes" ? "active" : ""}" data-desktop-tab="notes" type="button">${tHtml("笔记本")}</button>
@@ -4662,6 +4698,7 @@ function renderDesktopTopCapsuleBar(state: ManagerSnapshot): string {
         ${remoteCount > 0 ? `<span class="wx-stage-route-pill">💻 ${remoteCount}</span>` : ""}
       </div>
       <div class="glass-topbar-right">
+        <button class="glass-icon-pill ${isPrivacyPinEnabled() ? "active" : ""}" data-ph-action="lock" title="${isPrivacyPinEnabled() ? "Lock MusePrime workspace" : "Set Privacy PIN Lock"}" type="button">${ICON_PH_LOCK}</button>
         <button id="glass-cmd-palette-btn" class="glass-cmd-pill" title="${tHtml("打开快速命令与搜索")}" type="button">
           <span>${tHtml("命令")}</span>
           <span class="glass-cmd-kbd">${kbdText}</span>
@@ -5951,6 +5988,21 @@ function renderDesktopStageArea(
   provider: ProviderInfo,
   isGroupsView: boolean
 ): string {
+  if (desktopTab === "hub" || desktopTab === "broadcast" || desktopTab === "compare") {
+    const viewHtml =
+      desktopTab === "hub"
+        ? renderPrimeHomeView(state, "desktop", (a) => usesNativeDirectStage(a))
+        : desktopTab === "broadcast"
+          ? renderPrimeBroadcastView(state, "desktop", (a) => usesNativeDirectStage(a))
+          : renderPrimeCompareView(state, "desktop", (a) => usesNativeDirectStage(a));
+    return `
+      <main class="wx-stage">
+        <div class="wx-stage-split">
+          <div class="wx-stage-primary">${viewHtml}</div>
+        </div>
+      </main>
+    `;
+  }
   const extTab = findDesktopExtensionTab(desktopTab);
   if (extTab) {
     const extCtx = buildDesktopExtensionContext(state);
@@ -6905,6 +6957,10 @@ function renderProviderLogo(provider: ProviderInfo, extraClass = ""): string {
   if (cfg) {
     const cls = `${extraClass} ${cfg.fullBleed ? "full-bleed" : ""} ${cfg.monoDark ? "mono-dark-logo" : ""} ${unsupportedCls}`.trim();
     return `<img src="${cfg.src}" alt="${escapeHtml(provider.shortName)}" class="${cls}" draggable="false" />`;
+  }
+  const brandBadge = renderProviderBrandBadge(provider, extraClass);
+  if (brandBadge) {
+    return brandBadge;
   }
   const initial = Array.from(provider.shortName.trim())[0]?.toUpperCase() || "A";
   const color = provider.isCustom ? customProviderBadgeColor(provider.id) : "";
@@ -12310,8 +12366,10 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
   }
   }
 
+  const activeAccountsCat = getActiveAccountsCategory();
   for (const acc of state.accounts) {
     if (effectiveFilter !== "all" && effectiveFilter !== acc.providerId) continue;
+    if (activeAccountsCat !== "all" && getAccountCategory(acc.providerId, acc.uuid) !== activeAccountsCat) continue;
     const prov = providerMap.get(acc.providerId);
     if (!prov || !prov.enabled) continue;
     if (
@@ -12544,6 +12602,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
       ${mobileMessagesQuery ? `<button id="mobile-messages-search-clear" class="mini-link-btn" type="button">${tHtml("清空")}</button>` : ""}
     </div>
     ${renderChatPlatformFilterBar(state, "mobile")}
+    <div class="ph-accounts-cat-wrap">${renderCategoryFilterBar(state, activeAccountsCat, "accounts")}</div>
     ${conflictsHtml}
     <div class="mobile-im-scroll">${bodyHtml}</div>
   `;
@@ -12821,6 +12880,15 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
 
         <div class="me-section-title">${tHtml("账号与协作")}</div>
         <div class="me-section">
+          <button class="me-cell" data-ph-action="lock-settings" type="button">
+            <span class="me-cell-icon">${ICON_PH_LOCK}</span>
+            <span class="me-cell-main">
+              <span class="me-cell-label">Privacy PIN Lock</span>
+              <span class="me-cell-sub">${isPrivacyPinEnabled() ? "Active · 4-digit PIN protects your AI sessions" : "Protect all logged-in AI accounts with a local PIN"}</span>
+            </span>
+            <span class="me-cell-val">${isPrivacyPinEnabled() ? "On" : "Off"}</span>
+            <span class="me-cell-arrow">›</span>
+          </button>
           <button id="open-dashboard-btn" class="me-cell" type="button">
             <span class="me-cell-icon">${ICON_DASHBOARD}</span>
             <span class="me-cell-main">
@@ -16251,15 +16319,23 @@ function render(): void {
           ${renderDesktopNoticeToast(snapshot)}
           ${renderDownloadToast()}
           ${renderModal(snapshot, provider)}
+          ${renderPrivacyPinModal()}
+          ${renderPrivacyLockOverlay()}
         </div>
       `;
     } else {
       const mobileBodyHtml =
-        mobileTab === "messages"
-          ? renderMobileMessagesTab(snapshot)
-          : mobileTab === "me"
-            ? renderMobileMeTab(snapshot)
-            : renderMobileContactsTab(snapshot);
+        mobileTab === "home"
+          ? renderPrimeHomeView(snapshot, "mobile", (a) => usesNativeDirectStage(a))
+          : mobileTab === "messages"
+            ? renderMobileMessagesTab(snapshot)
+            : mobileTab === "broadcast"
+              ? renderPrimeBroadcastView(snapshot, "mobile", (a) => usesNativeDirectStage(a))
+              : mobileTab === "compare"
+                ? renderPrimeCompareView(snapshot, "mobile", (a) => usesNativeDirectStage(a))
+                : mobileTab === "me"
+                  ? renderMobileMeTab(snapshot)
+                  : renderMobileContactsTab(snapshot);
       root.innerHTML = `
         <div class="mobile-shell mobile-im-shell wx-mobile">
           <div class="lg-blobs lg-blobs-mobile" aria-hidden="true">
@@ -16268,30 +16344,44 @@ function render(): void {
             <div class="lg-blob lg-blob-3"></div>
           </div>
           <div class="mobile-im-body">${mobileBodyHtml}</div>
-          <nav class="mobile-bottom-nav" data-lg-lens-axis="x" aria-label="${tHtml("主导航")}">
-            <button class="mobile-nav-item ${mobileTab === "messages" ? "active" : ""}" data-mobile-tab="messages" type="button">
-              <span class="mobile-nav-icon">${ICON_CHAT_BUBBLE}${unreadTotal > 0 ? renderUnreadBadgeHtml(unreadTotal, "wx-unread-badge mobile-nav-badge") : anyGroupNeedsAuth ? `<span class="warn-dot" aria-hidden="true"></span>` : ""}</span>
-              <span class="mobile-nav-label">${tHtml("消息")}</span>
+          <nav class="mobile-bottom-nav ph-five-tabs" data-lg-lens-axis="x" aria-label="${tHtml("主导航")}">
+            <button class="mobile-nav-item ${mobileTab === "home" ? "active" : ""}" data-mobile-tab="home" type="button">
+              <span class="mobile-nav-icon">${ICON_PH_HOME}</span>
+              <span class="mobile-nav-label">Home</span>
             </button>
-            <button class="mobile-nav-item ${mobileTab === "contacts" ? "active" : ""}" data-mobile-tab="contacts" type="button">
-              <span class="mobile-nav-icon">${ICON_CONTACTS}</span>
-              <span class="mobile-nav-label">${tHtml("联系人")}</span>
+            <button class="mobile-nav-item ${mobileTab === "messages" || mobileTab === "contacts" ? "active" : ""}" data-mobile-tab="messages" type="button">
+              <span class="mobile-nav-icon">${ICON_PH_ACCOUNTS}${unreadTotal > 0 ? renderUnreadBadgeHtml(unreadTotal, "wx-unread-badge mobile-nav-badge") : anyGroupNeedsAuth ? `<span class="warn-dot" aria-hidden="true"></span>` : ""}</span>
+              <span class="mobile-nav-label">Accounts</span>
+            </button>
+            <button class="mobile-nav-item ${mobileTab === "broadcast" ? "active" : ""}" data-mobile-tab="broadcast" type="button">
+              <span class="mobile-nav-icon">${ICON_PH_BROADCAST}</span>
+              <span class="mobile-nav-label">Broadcast</span>
+            </button>
+            <button class="mobile-nav-item ${mobileTab === "compare" ? "active" : ""}" data-mobile-tab="compare" type="button">
+              <span class="mobile-nav-icon">${ICON_PH_COMPARE}</span>
+              <span class="mobile-nav-label">Compare</span>
             </button>
             <button class="mobile-nav-item ${mobileTab === "me" ? "active" : ""}" data-mobile-tab="me" type="button">
               <span class="mobile-nav-icon">${ICON_ME}${hasAppUpdate ? `<span class="update-dot" aria-hidden="true"></span>` : ""}</span>
-              <span class="mobile-nav-label">${tHtml("我")}</span>
+              <span class="mobile-nav-label">More</span>
             </button>
           </nav>
           ${renderDesktopNoticeToast(snapshot)}
           ${renderDownloadToast()}
           ${renderModal(snapshot, provider)}
+          ${renderPrivacyPinModal()}
+          ${renderPrivacyLockOverlay()}
         </div>
       `;
     }
   } else {
     syncDesktopNoticeAutoDismiss(snapshot);
     const activeExtTab = findDesktopExtensionTab(desktopTab);
-    const fullWidthExtStage = Boolean(activeExtTab?.fullWidthStage);
+    const fullWidthExtStage =
+      Boolean(activeExtTab?.fullWidthStage) ||
+      desktopTab === "hub" ||
+      desktopTab === "broadcast" ||
+      desktopTab === "compare";
     const splitWorkspaceActive = isDesktopSplitWorkspaceActive();
     const splitLeftVisible = isDesktopSplitLeftVisible();
     const splitRightVisible = isDesktopSplitRightVisible();
@@ -16362,6 +16452,8 @@ function render(): void {
         ${renderDesktopNoticeToast(snapshot)}
         ${renderDownloadToast()}
         ${renderModal(snapshot, provider)}
+        ${renderPrivacyPinModal()}
+        ${renderPrivacyLockOverlay()}
       </div>
     `;
     applyDesktopSidebarDom(false);
@@ -16987,6 +17079,189 @@ function bindGroupMessageRegionEvents(
 }
 
 function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
+  bindPrimeHubEvents(state, {
+    rerender: () => rerenderPreservingScroll(),
+    showToast: (text: string) => {
+      if (snapshot) {
+        snapshot.notice = text;
+        rerenderPreservingScroll();
+      }
+    },
+    openAccount: async (pid: string, uuid: string) => {
+      if (!isMobilePlatform(state.platform)) {
+        changeDesktopTab("chats");
+      }
+      viewMode = "provider";
+      clearUnreadForTarget(unreadKeyForAccount(pid as ProviderId, uuid));
+      const ok = await callCommand("switch_account", { providerId: pid, uuid });
+      syncDesktopOverlayActive();
+      if (ok && isMobilePlatform(state.platform)) {
+        const refreshed = snapshot?.accounts.find((a) => a.providerId === pid && a.uuid === uuid);
+        if (usesNativeDirectStage(refreshed)) {
+          await setModal({ kind: "cue-auth", providerId: pid as ProviderId, uuid });
+        }
+      }
+    },
+    quickLaunchPreset: async (preset: PrimeSitePreset) => {
+      const curState = snapshot ?? state;
+      const matchedProvider = curState.providers.find(
+        (p) => p.enabled && (p.id === preset.id || detectAiBrandKey(p) === preset.id)
+      );
+      if (matchedProvider) {
+        const existingAccount = curState.accounts.find((a) => a.providerId === matchedProvider.id);
+        if (existingAccount) {
+          if (!isMobilePlatform(curState.platform)) {
+            changeDesktopTab("chats");
+          }
+          viewMode = "provider";
+          clearUnreadForTarget(unreadKeyForAccount(matchedProvider.id, existingAccount.uuid));
+          await callCommand("switch_account", { providerId: matchedProvider.id, uuid: existingAccount.uuid });
+          syncDesktopOverlayActive();
+          return;
+        }
+        await setModal({
+          kind: "add",
+          providerId: matchedProvider.id,
+          draft: "",
+          proxyDraft: "",
+          proxyViaRelayDraft: false,
+          proxyPoolIdDraft: "",
+          proxyPoolNodeIdDraft: "",
+          timezoneDraft: "",
+          cookieDraft: "",
+        });
+        return;
+      }
+      try {
+        const hosts = preset.allowedHosts
+          .split(/[\s,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        snapshot = await invoke<ManagerSnapshot>("add_custom_provider", {
+          name: preset.name,
+          shortName: preset.shortName,
+          entryUrl: preset.entryUrl,
+          allowedHosts: hosts,
+        });
+        syncViewModeFromSnapshot(snapshot);
+        const created = snapshot.providers.find((p) => detectAiBrandKey(p) === preset.id || p.name === preset.name);
+        if (created) {
+          await setModal({
+            kind: "add",
+            providerId: created.id,
+            draft: "",
+            proxyDraft: "",
+            proxyViaRelayDraft: false,
+            proxyPoolIdDraft: "",
+            proxyPoolNodeIdDraft: "",
+            timezoneDraft: "",
+            cookieDraft: "",
+          });
+        } else {
+          rerenderPreservingScroll();
+        }
+      } catch (err) {
+        if (snapshot) {
+          snapshot.notice = String(err);
+          rerenderPreservingScroll();
+        }
+      }
+    },
+    openAddAccountModal: () => {
+      void setModal({
+        kind: "add",
+        providerId: provider.id,
+        draft: "",
+        proxyDraft: "",
+        proxyViaRelayDraft: false,
+        proxyPoolIdDraft: "",
+        proxyPoolNodeIdDraft: "",
+        timezoneDraft: "",
+        cookieDraft: "",
+      });
+    },
+    openCustomSiteModal: () => {
+      void setModal({
+        kind: "custom-provider",
+        nameDraft: "",
+        shortNameDraft: "",
+        entryUrlDraft: "",
+        allowedHostsDraft: "",
+      });
+    },
+    openPromptTemplatesModal: () => {
+      void setModal({
+        kind: "prompt-templates",
+        editingId: null,
+        shortcutDraft: "",
+        titleDraft: "",
+        contentDraft: "",
+      });
+    },
+    openAppearanceModal: () => {
+      void openSettingsModal("appearance");
+    },
+    openTab: (tab) => {
+      if (isMobilePlatform(state.platform)) {
+        mobileTab =
+          tab === "home"
+            ? "home"
+            : tab === "accounts"
+              ? "messages"
+              : tab === "broadcast"
+                ? "broadcast"
+                : tab === "compare"
+                  ? "compare"
+                  : "me";
+      } else {
+        const nextDesk: DesktopTab =
+          tab === "home"
+            ? "hub"
+            : tab === "accounts"
+              ? "chats"
+              : tab === "broadcast"
+                ? "broadcast"
+                : tab === "compare"
+                  ? "compare"
+                  : "contacts";
+        changeDesktopTab(nextDesk);
+        syncDesktopOverlayActive();
+      }
+      rerenderPreservingScroll();
+    },
+    isNativeAccount: (acc: AccountRecord) => usesNativeDirectStage(acc),
+    sendNativeDirectPrompt: async (pid: string, uuid: string, prompt: string) => {
+      snapshot = await invoke<ManagerSnapshot>("send_direct_message", {
+        providerId: pid,
+        uuid,
+        content: prompt,
+      });
+      const chat = (snapshot.cueDirectChats ?? []).find(
+        (c) => (c.providerId ?? "cue") === pid && c.accountUuid === uuid
+      );
+      const msgs = chat?.messages ?? [];
+      for (let i = msgs.length - 1; i >= 0; i -= 1) {
+        if (msgs[i].role !== "user" && msgs[i].content?.trim()) {
+          return msgs[i].content.trim();
+        }
+      }
+      return "";
+    },
+    saveNote: async (title: string, content: string) => {
+      await callCommand("upsert_note", {
+        id: null,
+        title,
+        content,
+        tags: ["Compare"],
+        pinned: false,
+        sourceLabel: "MusePrime Compare",
+      });
+    },
+    onLockStateChange: () => {
+      syncDesktopOverlayActive();
+    },
+  });
+
   const openAccountModal = async () => {
     if (modal.kind !== "none") return;
     const acct = snapshot?.cloudAccount;
