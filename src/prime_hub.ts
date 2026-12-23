@@ -771,10 +771,23 @@ export function renderPrimeBroadcastView(
             <div class="ph-template-strip">
               ${templates
                 .slice(0, 8)
-                .map(
-                  (tpl) =>
-                    `<button class="ph-tpl-chip" data-ph-broadcast-tpl="${escapeHtml(tpl.content)}" type="button">/${escapeHtml(tpl.shortcut)} · ${escapeHtml(tpl.title)}</button>`
-                )
+                .map((tpl) => {
+                  const enTitles: Record<string, string> = {
+                    "总结核心要点": "Summarize Key Points",
+                    "中英专业翻译": "Translate Text",
+                    "代码审查与优化": "Code Review & Fix",
+                    "润色与精简表达": "Polish & Refine",
+                  };
+                  const enContent: Record<string, string> = {
+                    "builtin-sum": "Summarize the key takeaways, important facts, and action items in clear bullet points:\n",
+                    "builtin-tr": "Translate the following text naturally and accurately while preserving technical terms:\n",
+                    "builtin-code": "Review the following code or error log, identify bugs or bottlenecks, and provide a clean ready-to-run fix:\n",
+                    "builtin-polish": "Rewrite and polish the following text to be clearer, sharper, and more professional without changing its meaning:\n",
+                  };
+                  const label = enTitles[tpl.title] ?? tpl.title;
+                  const content = enTitles[tpl.title] && enContent[tpl.id] ? enContent[tpl.id] : tpl.content;
+                  return `<button class="ph-tpl-chip" data-ph-broadcast-tpl="${escapeHtml(content)}" type="button">/${escapeHtml(tpl.shortcut)} · ${escapeHtml(label)}</button>`;
+                })
                 .join("")}
             </div>
           `
