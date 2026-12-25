@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MusePrime",
+  "productName": "AK Prime",
   "version": "0.9.5",
-  "identifier": "com.museprime.app",
+  "identifier": "com.abdulkuddus.akprime",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -17,7 +17,7 @@
   },
   "bundle": {
     "active": true,
-    "shortDescription": "Muse multi-account manager (unofficial fork)",
+    "shortDescription": "AI multi-account manager",
     "targets": [
       "dmg",
       "nsis"
