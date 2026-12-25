@@ -6,12 +6,8 @@ const LANGUAGE_STORAGE_KEY = "maam_language";
 const translations: Readonly<Record<string, string>> = english;
 
 function loadLanguage(): AppLanguage {
-  try {
-    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved === "zh-CN" || saved === "en") return saved;
-  } catch {
-  }
-  return /^zh(?:-|$)/i.test(navigator.language) ? "zh-CN" : "en";
+  // English-only build: always English, ignoring saved/system language.
+  return "en";
 }
 
 let language = loadLanguage();
@@ -22,12 +18,13 @@ export function getLanguage(): AppLanguage {
   return language;
 }
 
-export function setLanguage(next: AppLanguage): void {
-  language = next;
-  document.documentElement.lang = next;
-  document.title = next === "en" ? "MusePrime · AI Account Manager" : "MusePrime";
+export function setLanguage(_next: AppLanguage): void {
+  // English-only build: ignore language switches, stay in English.
+  language = "en";
+  document.documentElement.lang = "en";
+  document.title = "MusePrime · AI Account Manager";
   try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, "en");
   } catch {
   }
 }
@@ -63,6 +60,23 @@ export function tHtml(source: string, ...values: MessageValue[]): string {
 const CJK_RE = /[\u4e00-\u9fff]/;
 
 const BACKEND_EXACT_EN: Readonly<Record<string, string>> = {
+  "用户名已存在": "Username already exists",
+  "用户名或密码错误": "Incorrect username or password",
+  "密码错误": "Incorrect password",
+  "账号不存在": "Account does not exist",
+  "邀请码无效": "Invalid invite code",
+  "邀请码错误": "Incorrect invite code",
+  "注册失败": "Registration failed",
+  "登录失败": "Sign-in failed",
+  "登录已过期，请重新登录": "Session expired. Please sign in again.",
+  "未登录": "Not signed in",
+  "服务器错误": "Server error",
+  "网络错误": "Network error",
+  "请求失败": "Request failed",
+  "同步失败": "Sync failed",
+  "更新失败": "Update failed",
+  "已是最新版本": "Already up to date",
+  "发现新版本": "New version available",
   "每日上限": "Daily limit",
   "每月上限": "Monthly limit",
   "周限额": "Weekly limit",
